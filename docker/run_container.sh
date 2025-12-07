@@ -1,5 +1,5 @@
 docker rm -f foundation_stereo
-DIR=$(pwd)/../
+DIR=$(pwd)/../../../
 xhost +local:docker
 docker run --gpus all \
     --env NVIDIA_DISABLE_REQUIRE=1 \
@@ -15,5 +15,5 @@ docker run --gpus all \
     -v /tmp:/tmp  \
     --ipc=host \
     -e DISPLAY=${DISPLAY} \
-    -e GIT_INDEX_FILE foundation_stereo:latest bash \
+    -e GIT_INDEX_FILE siddhanthaldar/foundationstereo bash \
     -c "cd $DIR && bash"
